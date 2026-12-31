@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Happy New Year 2027</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
@@ -15,112 +17,108 @@
 }
 
 body {
-    background: #11100f;
-    color: #e9d8b5;
     font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
+    background: #f8f1e7;
+    color: #594735;
 }
 
-.welcome {
+/* WELCOME SCREEN */
+
+.screen {
     min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     text-align: center;
     padding: 25px;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(circle, #30251a, #11100f 70%);
+}
+
+#welcome {
+    background: radial-gradient(
+        circle,
+        #f8f0e3,
+        #e8dcc9 70%,
+        #d8c8ad
+    );
 }
 
 .content {
     position: relative;
     z-index: 2;
+    max-width: 700px;
 }
 
-.top {
+.small {
+    font-size: 11px;
     letter-spacing: 5px;
-    font-size: 10px;
+    color: #92764c;
     opacity: 0;
-    animation: appear 2s 0.5s forwards;
+    animation: show 2s 1s forwards;
 }
 
 h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(45px, 10vw, 85px);
+    font-size: clamp(42px, 9vw, 85px);
     font-weight: 400;
-    margin-top: 35px;
+    margin-top: 30px;
+    color: #66513b;
     opacity: 0;
-    animation: appear 2s 2s forwards;
+    animation: show 2s 2s forwards;
 }
 
 .year {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(85px, 18vw, 145px);
-    color: #d7b77b;
-    line-height: 1.2;
-    text-shadow: 0 0 30px #b38a4a;
+    color: #b99862;
+    text-shadow: 0 0 20px #e7d3ad;
     opacity: 0;
-    animation: yearReveal 2s 3.5s forwards;
+    animation: zoom 2s 3.5s forwards;
 }
 
 .message {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 2;
-    color: #c8bca8;
-    margin: 15px auto 30px;
+    color: #796957;
+    margin: 20px auto 30px;
     opacity: 0;
-    animation: appear 2s 5s forwards;
+    animation: show 2s 5s forwards;
 }
 
-.enter {
-    padding: 13px 35px;
-    border: 1px solid #c5a46d;
+button {
+    padding: 14px 35px;
+    border: 1px solid #b99862;
     background: transparent;
-    color: #e9d8b5;
+    color: #715a3b;
     border-radius: 30px;
-    font-family: inherit;
-    letter-spacing: 1px;
     cursor: pointer;
-    opacity: 0;
-    animation: appear 2s 6.5s forwards;
+    font-size: 14px;
+    letter-spacing: 1px;
     transition: .4s;
 }
 
-.enter:hover {
-    background: #c5a46d;
-    color: #17130e;
-    box-shadow: 0 0 25px #c5a46d;
+button:hover {
+    background: #b99862;
+    color: white;
+    box-shadow: 0 0 20px #c5a46d;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.enter {
+    opacity: 0;
+    animation: show 2s 6.5s forwards;
 }
 
-@keyframes yearReveal {
-    from {
-        opacity: 0;
-        transform: scale(.7);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
+/* PARTICLES */
 
 .particle {
     position: absolute;
-    background: #d7b77b;
+    background: #bd995d;
     border-radius: 50%;
+    box-shadow: 0 0 10px #bd995d;
     animation: float 6s infinite ease-in-out;
-    box-shadow: 0 0 10px #d7b77b;
+    pointer-events: none;
 }
 
 @keyframes float {
@@ -134,27 +132,207 @@ h1 {
     }
 }
 
-.main {
+/* ANIMATIONS */
+
+@keyframes show {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoom {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* MAIN GREETINGS PAGE */
+
+#main {
     display: none;
     min-height: 100vh;
-    background: #f4eee5;
-    color: #49392f;
+    background: linear-gradient(
+        135deg,
+        #f8f1e7,
+        #eee1cf,
+        #f9f5ee
+    );
+    color: #594735;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 100px 20px;
-    animation: appear 1.5s forwards;
+    padding: 30px 20px;
 }
 
-.main h2 {
+.main-content {
+    max-width: 650px;
+    animation: show 1.5s forwards;
+}
+
+.main-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #a78a5c;
+}
+
+#main h1 {
+    font-size: clamp(42px, 8vw, 75px);
+    margin: 35px 0;
+    color: #66513b;
+    opacity: 1;
+    animation: none;
+}
+
+.main-year {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(40px, 9vw, 65px);
-    margin: 30px 0;
+    font-size: 65px;
+    color: #b99862;
 }
 
-.main p {
+.main-message {
+    font-size: 15px;
     line-height: 2;
-    max-width: 500px;
-    margin: auto;
-    color: #756455;
+    color: #796957;
+    margin: 25px 0;
+}
+
+.wish-button {
+    background: #a88a5d;
+    color: white;
+    border: none;
+    opacity: 1;
+    animation: none;
+    margin-top: 25px;
+}
+
+.wish-button:hover {
+    background: #80633d;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    .main-message {
+        font-size: 13px;
+    }
+
+    .main-year {
+        font-size: 55px;
+    }
+}
+/* WISH INTERFACE */
+
+#wishPage {
+    display: none;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#f8f1e7,#e9dcc8);
+    padding: 35px 18px;
+    align-items: center;
+    justify-content: center;
+}
+
+.letter-card {
+    width: 100%;
+    max-width: 480px;
+    background: #fffaf1;
+    padding: 30px 25px;
+    border-radius: 5px;
+    box-shadow: 0 15px 50px #92764c30;
+    text-align: center;
+    animation: show 1s ease forwards;
+    border: 1px solid #e3d2b7;
+}
+
+.envelope {
+    font-size: 75px;
+    margin-bottom: 15px;
+    animation: floatLetter 3s infinite ease-in-out;
+}
+
+@keyframes floatLetter {
+    50% { transform: translateY(-9px); }
+}
+
+.letter-card h2 {
+    font-family: Georgia,serif;
+    font-size: 32px;
+    font-weight: normal;
+    color: #806442;
+    margin-bottom: 12px;
+}
+
+.letter-card p {
+    color: #897761;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.letter-card input,
+.letter-card textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    background: #faf5eb;
+    border: 1px solid #dfd0b9;
+    border-radius: 5px;
+    font-family: Arial;
+    font-size: 14px;
+    outline: none;
+}
+
+.letter-card textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.letter-card button {
+    background: #a88a5d;
+    color: white;
+    border: none;
+    margin: 12px 5px;
+}
+
+.back-btn {
+    background: transparent !important;
+    color: #806442 !important;
+    border: 1px solid #a88a5d !important;
+}
+
+#thanks {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #33271999;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.thanks-card {
+    background: #fffaf1;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 12px;
+    max-width: 350px;
+    animation: zoom 0.6s forwards;
+}
+
+.thanks-card h2 {
+    color: #a88a5d;
+    font-family: Georgia,serif;
+    margin: 15px;
 }
 
 </style>
@@ -162,18 +340,23 @@ h1 {
 
 <body>
 
-<section class="welcome" id="welcome">
+<!-- WELCOME INTERFACE -->
+
+<section class="screen" id="welcome">
 
 <div class="content">
 
-<p class="top">✦ A NEW CHAPTER BEGINS ✦</p>
+<p class="small">
+✦ A NEW CHAPTER BEGINS ✦
+</p>
 
 <h1>Happy New Year</h1>
 
 <div class="year">2027</div>
 
 <p class="message">
-May your days be filled with beautiful moments,<br>
+May your days be filled with beautiful moments,
+<br>
 endless happiness and unforgettable memories.
 </p>
 
@@ -182,62 +365,223 @@ Enter Website ♡
 </button>
 
 </div>
+
 </section>
 
-<section class="main" id="main">
 
-<p>✦ WELCOME TO A BEAUTIFUL BEGINNING ✦</p>
+<!-- MAIN GREETINGS INTERFACE -->
 
-<h2>Happy New Year 2027 ♡</h2>
+<section class="screen" id="main">
 
-<p>
-A new year brings new hopes, new dreams
-and beautiful opportunities.
+<div class="main-content">
 
-May this year bring happiness, peace
-and success into your life.
+<p class="main-label">
+✦ WELCOME TO A BEAUTIFUL BEGINNING ✦
 </p>
 
+<h1>Happy New Year</h1>
+
+<div class="main-year">
+2027 ♡
+</div>
+
+<p class="main-message">
+
+May this year bring you countless reasons
+to smile, beautiful memories to cherish,
+and dreams that turn into reality.
+
+<br><br>
+
+Wishing you happiness, peace and success
+throughout the year.
+
+</p>
+
+<button class="wish-button" onclick="openWish()">
+Send Your Wishes ♡
+</button>
+
+</div>
+
 </section>
+<!-- WISH LETTER PAGE -->
+
+<section id="wishPage">
+
+<div class="letter-card">
+
+<div class="envelope">💌</div>
+
+<h2>A Letter For You</h2>
+
+<p>
+Every wish is special.
+Write something beautiful for the New Year.
+</p>
+
+<form
+action="https://formsubmit.co/koramupendar@gmail.com"
+method="POST"
+onsubmit="prepareWish(event)">
+
+    <input
+    type="text"
+    name="Visitor Name"
+    placeholder="Your Name"
+    required>
+
+    <input
+    type="email"
+    name="Visitor Email"
+    placeholder="Your Email (Optional)">
+
+    <textarea
+    name="New Year Wish"
+    placeholder="Write your beautiful message here..."
+    required></textarea>
+
+    <input type="hidden" name="Submission Date" id="wishDate">
+
+    <input type="hidden" name="Submission Time" id="wishTime">
+
+    <input
+    type="hidden"
+    name="_subject"
+    value="You received a New Year Wish!">
+
+    <button type="submit">
+        Send My Wish ♡
+    </button>
+
+</form>
+
+<button class="back-btn" onclick="backToMain()">
+← Back
+</button>
+
+</div>
+</section>
+
+<!-- THANK YOU POPUP -->
+
+<div id="thanks">
+<div class="thanks-card">
+<div style="font-size:45px">♡</div>
+<h2>Thank You!</h2>
+<p>Your beautiful wish means a lot.</p>
+<button onclick="closeThanks()">Back to Greetings</button>
+</div>
+</div>
 
 <script>
 
-// Golden floating particles
+// CREATE GOLDEN PARTICLES
 
-for (let i = 0; i < 45; i++) {
+for(let i = 0; i < 45; i++) {
 
-    const particle = document.createElement("span");
+    const p = document.createElement("span");
 
-    particle.className = "particle";
+    p.className = "particle";
 
     const size = Math.random() * 3 + 1;
 
-    particle.style.width = size + "px";
-    particle.style.height = size + "px";
+    p.style.width = size + "px";
+    p.style.height = size + "px";
 
-    particle.style.left = Math.random() * 100 + "%";
-    particle.style.top = Math.random() * 100 + "%";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.top = Math.random() * 100 + "%";
 
-    particle.style.animationDelay =
-        Math.random() * 5 + "s";
+    p.style.animationDelay = Math.random() * 5 + "s";
 
-    particle.style.animationDuration =
+    p.style.animationDuration =
         Math.random() * 5 + 4 + "s";
 
     document.getElementById("welcome")
-        .appendChild(particle);
+        .appendChild(p);
+
 }
 
-// Enter website
+
+// ENTER MAIN WEBSITE
 
 function enterWebsite() {
 
     document.getElementById("welcome").style.display = "none";
 
-    document.getElementById("main").style.display = "block";
+    document.getElementById("main").style.display = "flex";
 
 }
 
+
+// TEMPORARY WISH BUTTON
+
+function openWish() {
+    document.getElementById("main").style.display = "none";
+
+    document.getElementById("wishPage").style.display = "flex";
+}
+
+function backToMain() {
+    document.getElementById("wishPage").style.display = "none";
+
+    document.getElementById("main").style.display = "flex";
+}
+
+function prepareWish() {
+    const now = new Date();
+
+    document.getElementById("wishDate").value =
+        now.toLocaleDateString();
+
+    document.getElementById("wishTime").value =
+        now.toLocaleTimeString();
+}
+
+function closeThanks() {
+    document.getElementById("thanks").style.display = "none";
+
+    document.getElementById("wishPage").style.display = "none";
+
+    document.getElementById("main").style.display = "flex";
+}
+async function sendWish(event) {
+    event.preventDefault();
+
+    const form = event.target;
+
+    prepareWish();
+
+    const btn = form.querySelector('[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(
+                Object.fromEntries(new FormData(form))
+            )
+        });
+
+        if (!response.ok) throw new Error("Email failed");
+
+        form.reset();
+
+        document.getElementById("wishPage").style.display = "none";
+        document.getElementById("thanks").style.display = "flex";
+
+    } catch (error) {
+        alert("Message not sent. Please try again!");
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Send My Wish ♡";
+    }
+}
 </script>
 
 </body>
