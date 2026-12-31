@@ -1,52 +1,244 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Upendar | Personal Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
 
-    <style>
-        body {
-            background-color: #f0f4ff;
-            font-family: Arial;
-            text-align: center;
-            padding: 50px;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
 
-        h1 {
-            color: darkblue;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        p {
-            color: #333;
-            font-size: 18px;
-        }
+body {
+    background: #11100f;
+    color: #e9d8b5;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
 
-        button {
-            background-color: blue;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            cursor: pointer;
-        }
-    </style>
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle, #30251a, #11100f 70%);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+}
+
+.top {
+    letter-spacing: 5px;
+    font-size: 10px;
+    opacity: 0;
+    animation: appear 2s 0.5s forwards;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 10vw, 85px);
+    font-weight: 400;
+    margin-top: 35px;
+    opacity: 0;
+    animation: appear 2s 2s forwards;
+}
+
+.year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(85px, 18vw, 145px);
+    color: #d7b77b;
+    line-height: 1.2;
+    text-shadow: 0 0 30px #b38a4a;
+    opacity: 0;
+    animation: yearReveal 2s 3.5s forwards;
+}
+
+.message {
+    font-size: 12px;
+    line-height: 2;
+    color: #c8bca8;
+    margin: 15px auto 30px;
+    opacity: 0;
+    animation: appear 2s 5s forwards;
+}
+
+.enter {
+    padding: 13px 35px;
+    border: 1px solid #c5a46d;
+    background: transparent;
+    color: #e9d8b5;
+    border-radius: 30px;
+    font-family: inherit;
+    letter-spacing: 1px;
+    cursor: pointer;
+    opacity: 0;
+    animation: appear 2s 6.5s forwards;
+    transition: .4s;
+}
+
+.enter:hover {
+    background: #c5a46d;
+    color: #17130e;
+    box-shadow: 0 0 25px #c5a46d;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes yearReveal {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.particle {
+    position: absolute;
+    background: #d7b77b;
+    border-radius: 50%;
+    animation: float 6s infinite ease-in-out;
+    box-shadow: 0 0 10px #d7b77b;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: .2;
+    }
+    50% {
+        transform: translateY(-50px);
+        opacity: 1;
+    }
+}
+
+.main {
+    display: none;
+    min-height: 100vh;
+    background: #f4eee5;
+    color: #49392f;
+    text-align: center;
+    padding: 100px 20px;
+    animation: appear 1.5s forwards;
+}
+
+.main h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 9vw, 65px);
+    margin: 30px 0;
+}
+
+.main p {
+    line-height: 2;
+    max-width: 500px;
+    margin: auto;
+    color: #756455;
+}
+
+</style>
 </head>
 
 <body>
 
-    <h1>Hello Bhaiya Welcome to My Khaala Kandam</h1>
+<section class="welcome" id="welcome">
 
-    <h2>Hi, I'm Koram Upendar</h2>
+<div class="content">
 
-    <p>Mee class vadine CSM.</p>
+<p class="top">✦ A NEW CHAPTER BEGINS ✦</p>
 
-    <p>I am learning HTML, CSS and JavaScript for Timepass.</p>
+<h1>Happy New Year</h1>
 
-    <h2>My Goal</h2>
+<div class="year">2027</div>
 
-    <p>To become a professional Gamer.</p>
+<p class="message">
+May your days be filled with beautiful moments,<br>
+endless happiness and unforgettable memories.
+</p>
 
-    <button onclick="alert('Thanks malla check chesinandhuku <3 4u !')">
-        Nokku Okasaari
-    </button>
+<button class="enter" onclick="enterWebsite()">
+Enter Website ♡
+</button>
+
+</div>
+</section>
+
+<section class="main" id="main">
+
+<p>✦ WELCOME TO A BEAUTIFUL BEGINNING ✦</p>
+
+<h2>Happy New Year 2027 ♡</h2>
+
+<p>
+A new year brings new hopes, new dreams
+and beautiful opportunities.
+
+May this year bring happiness, peace
+and success into your life.
+</p>
+
+</section>
+
+<script>
+
+// Golden floating particles
+
+for (let i = 0; i < 45; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+
+    const size = Math.random() * 3 + 1;
+
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+
+    particle.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    particle.style.animationDuration =
+        Math.random() * 5 + 4 + "s";
+
+    document.getElementById("welcome")
+        .appendChild(particle);
+}
+
+// Enter website
+
+function enterWebsite() {
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("main").style.display = "block";
+
+}
+
+</script>
 
 </body>
-</html
+</html>
