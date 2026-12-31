@@ -421,38 +421,36 @@ Write something beautiful for the New Year.
 </p>
 
 <form
-action="https://formsubmit.co/ajax/koramupendar@gmail.com"
-method="POST"
-onsubmit="sendWish(event)">
+action="https://formsubmit.co/koramupendar@gmail.com"
+    method="POST"
+    onsubmit="return prepareWish(event)">
 
-    <input
-    type="text"
-    name="Visitor Name"
-    placeholder="Your Name"
-    required>
+<input type="hidden" name="_subject"
+value="You received a New Year Wish!">
 
-    <input
-    type="email"
-    name="Visitor Email"
-    placeholder="Your Email (Optional)">
+<input type="hidden" name="_template" value="table">
 
-    <textarea
-    name="New Year Wish"
-    placeholder="Write your beautiful message here..."
-    required></textarea>
+<input type="text"
+name="Visitor Name"
+placeholder="Your Name"
+required>
 
-    <input type="hidden" name="Submission Date" id="wishDate">
+<input type="email"
+name="Visitor Email"
+placeholder="Your Email (Optional)">
 
-    <input type="hidden" name="Submission Time" id="wishTime">
+<textarea
+name="New Year Wish"
+placeholder="Write your beautiful message here..."
+required></textarea>
 
-    <input
-    type="hidden"
-    name="_subject"
-    value="You received a New Year Wish!">
+<input type="hidden" name="Submission Date" id="wishDate">
 
-    <button type="submit">
-        Send My Wish ♡
-    </button>
+<input type="hidden" name="Submission Time" id="wishTime">
+
+<button type="submit">
+Send My Wish ♡
+</button>
 
 </form>
 
@@ -528,15 +526,6 @@ function backToMain() {
     document.getElementById("main").style.display = "flex";
 }
 
-function prepareWish() {
-    const now = new Date();
-
-    document.getElementById("wishDate").value =
-        now.toLocaleDateString();
-
-    document.getElementById("wishTime").value =
-        now.toLocaleTimeString();
-}
 
 function closeThanks() {
     document.getElementById("thanks").style.display = "none";
@@ -545,49 +534,16 @@ function closeThanks() {
 
     document.getElementById("main").style.display = "flex";
 }
-async function sendWish(event) {
-    event.preventDefault();
+function prepareWish(event) {
+    const now = new Date();
 
-    const form = event.target;
-    prepareWish();
+    document.getElementById("wishDate").value =
+        now.toLocaleDateString();
 
-    const btn = form.querySelector('[type="submit"]');
+    document.getElementById("wishTime").value =
+        now.toLocaleTimeString();
 
-    btn.disabled = true;
-    btn.textContent = "Sending...";
-
-    try {
-        const formData = Object.fromEntries(
-            new FormData(form)
-        );
-
-        const response = await fetch(form.action, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify(formData)
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-            throw new Error(result.message || "Email failed");
-        }
-
-        form.reset();
-
-        document.getElementById("wishPage").style.display = "none";
-        document.getElementById("thanks").style.display = "flex";
-
-    } catch (error) {
-        console.error("Submission error:", error);
-        alert("Message not sent: " + error.message);
-    } finally {
-        btn.disabled = false;
-        btn.textContent = "Send My Wish ♡";
-    }
+    return true;
 }
 </script>
 
