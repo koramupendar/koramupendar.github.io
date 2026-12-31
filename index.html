@@ -313,7 +313,7 @@ button:hover {
     display: none;
     position: fixed;
     inset: 0;
-    background: #33271999;
+    background: linear-gradient(135deg,#f8f1e7,#e9dcc8);
     z-index: 10;
     align-items: center;
     justify-content: center;
@@ -461,18 +461,44 @@ Send My Wish ♡
 </div>
 </section>
 
-<!-- THANK YOU POPUP -->
+<!-- THANK YOU PAGE -->
 
 <div id="thanks">
-<div class="thanks-card">
-<div style="font-size:45px">♡</div>
-<h2>Thank You!</h2>
-<p>Your beautiful wish means a lot.</p>
-<button onclick="closeThanks()">Back to Greetings</button>
-</div>
+
+    <div class="thanks-card">
+
+        <div style="font-size:55px;">♡</div>
+
+        <h2>Thank You!</h2>
+
+        <p>
+            Your beautiful wish means a lot.
+            Thank you for sharing it with us!
+        </p>
+
+        <button onclick="closeThanks()">
+            ← Back to Site
+        </button>
+
+    </div>
+
 </div>
 
 <script>
+// SHOW THANK YOU PAGE AFTER SUCCESSFUL SUBMISSION
+
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("thanks") === "1") {
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("main").style.display = "none";
+
+    document.getElementById("wishPage").style.display = "none";
+
+    document.getElementById("thanks").style.display = "flex";
+}
 
 // CREATE GOLDEN PARTICLES
 
