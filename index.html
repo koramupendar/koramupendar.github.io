@@ -421,9 +421,9 @@ Write something beautiful for the New Year.
 </p>
 
 <form
-action="https://formsubmit.co/koramupendar@gmail.com"
+action="https://formsubmit.co/ajax/koramupendar@gmail.com"
 method="POST"
-onsubmit="prepareWish(event)">
+onsubmit="sendWish(event)">
 
     <input
     type="text"
@@ -549,26 +549,32 @@ async function sendWish(event) {
     event.preventDefault();
 
     const form = event.target;
-
     prepareWish();
 
     const btn = form.querySelector('[type="submit"]');
+
     btn.disabled = true;
     btn.textContent = "Sending...";
 
     try {
+        const formData = Object.fromEntries(
+            new FormData(form)
+        );
+
         const response = await fetch(form.action, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json"
             },
-            body: JSON.stringify(
-                Object.fromEntries(new FormData(form))
-            )
+            body: JSON.stringify(formData)
         });
 
-        if (!response.ok) throw new Error("Email failed");
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Email failed");
+        }
 
         form.reset();
 
@@ -576,7 +582,8 @@ async function sendWish(event) {
         document.getElementById("thanks").style.display = "flex";
 
     } catch (error) {
-        alert("Message not sent. Please try again!");
+        console.error("Submission error:", error);
+        alert("Message not sent: " + error.message);
     } finally {
         btn.disabled = false;
         btn.textContent = "Send My Wish ♡";
